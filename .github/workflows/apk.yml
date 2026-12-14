@@ -11,7 +11,9 @@ jobs:
           java-version: |
             17
             21
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          packages: platform-tools
       - run: sdkmanager "platforms;android-35" "platforms;android-37.0" "build-tools;36.0.0" "cmake;3.22.1" "ndk;26.1.10909125"
       - run: |
           unzip -q -o '*.zip' -d src
